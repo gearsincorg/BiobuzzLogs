@@ -1,0 +1,14 @@
+# Raw data stays on this PC only; the pages and notes made from it are committed.
+# Shooter logs (tools/shotlog.py): per-loop CSVs and loop summaries.
+logs/*.csv
+logs/*.csv.nopage
+logs/*.summary.txt
+# Raw hub log dumps (robotControllerLog, WifiLog, ...): they can hold the robot's Wi-Fi password.
+logs/*.txt
+logs/*.txt.*
+# Turret Link runs (tools/turretlink.py): only the journal is committed.
+turret_runs/*.csv
+turret_runs/*.json
+# Brake Power Test runs (tools/brakepower.py).
+brake_runs/*.csv
+__pycache__/
