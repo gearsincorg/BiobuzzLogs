@@ -1,0 +1,2 @@
+id,t_s,result,matched,ball_t_s,x,y,heading_deg,vx,vy,omega,speed,goal,goal_x,goal_y,dist,target_rpm,actual_rpm,hood_deg,turret_err_deg,volts,balls_before,opmode
+1,15.24,hit,1,14.28,11.6,14.1,270.5,0.0,0.0,-0.04,0.0,garden,59.4,55.5,63.2,4559,4343,21.7,-0.4,11.39,1,GFORCE_Auto
