@@ -46,7 +46,8 @@ Made by tools/shotheat.py; <a href="index.html">all logs</a>.</p>
   <div><label>Runs</label><span class="chips" id="days"></span></div>
   <div><label>Speed</label><select id="speed"><option value="all">all</option><option value="still">standing (&lt; 10 in/s)</option><option value="moving">moving</option></select></div>
   <div><label>Count</label><select id="weight"><option value="balls">balls</option><option value="volleys">volleys</option></select></div>
-  <div><label>Cell</label><select id="cell"><option>3</option><option selected>6</option><option>12</option></select> in</div>
+  <div><label>Cell</label><select id="cell"><option selected>3</option><option>6</option><option>12</option></select> in</div>
+  <div><label>Smooth</label><select id="smooth"><option value="0">off</option><option value="1" selected>on</option></select></div>
   <div><label>Dots</label><select id="dots"><option value="0">off</option><option value="1">volleys</option></select></div>
 </div>
 <p class="sub" id="summary"></p>
@@ -99,7 +100,7 @@ for (const d of DATA.filter(d => d.pose)) {
 const nTiny = DATA.filter(d => !d.pose).length;
 if (nTiny) chip(`${nTiny} runs without the pose`, true, 'TINY_LOG runs (before 2026-11-30 and some after): distance chart only',
                 () => { tinyOn = !tinyOn; });
-['speed','weight','cell','dots'].forEach(id => document.getElementById(id).onchange = draw);
+['speed','weight','cell','smooth','dots'].forEach(id => document.getElementById(id).onchange = draw);
 
 const S = 5, PAD = 10;            // canvas px per inch; Stinger's "red wall at bottom" view: x runs up, y runs left
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -125,11 +126,12 @@ function sel() {
   return vs;
 }
 
-let cells = new Map(), cellIn = 6, cellMax = 1;
+let cells = new Map(), shade = new Map(), cellIn = 3, cellMax = 1;
 function draw() {
   const vs = sel(), withPose = vs.filter(v => v.pose);
   const weight = document.getElementById('weight').value;
   cellIn = +document.getElementById('cell').value;
+  const smooth = document.getElementById('smooth').value === '1';
   const balls = vs.reduce((a, v) => a + v.balls, 0), pb = withPose.reduce((a, v) => a + v.balls, 0);
   document.getElementById('summary').textContent =
     `${vs.length} volleys, ${balls} balls on the chosen days; ${withPose.length} volleys (${pb} balls) have the pose and are on the map.` +
@@ -148,11 +150,17 @@ function draw() {
     add(v.x, v.y, 1, v, false);
     for (const [x, y] of v.ballXY) add(x, y, 1, v, true);
   }
-  // shaded value per cell: its own count only (no smoothing, so every shaded cell is one the robot shot from)
-  const val = new Map();
-  for (const [k, c] of cells) {
+  // shaded value per cell, optionally spread over its neighbours (1 2 1 kernel); off = only cells shot from are shaded
+  const val = shade = new Map();
+  for (const c of cells.values()) {
     const w = weight === 'balls' ? c.balls : c.volleys;
-    if (w) val.set(k, w);
+    if (!w) continue;
+    const k3 = smooth ? [[-1, 1], [0, 2], [1, 1]] : [[0, 1]];
+    for (const [di, a] of k3) for (const [dj, b] of k3) {
+      const i = c.i + di, j = c.j + dj;
+      if (i < 0 || j < 0 || i >= nx || j >= ny) continue;
+      const k = key(i, j); val.set(k, (val.get(k) || 0) + w * a * b / (smooth ? 16 : 1));
+    }
   }
   cellMax = Math.max(1e-9, ...val.values());
   // field
@@ -199,7 +207,7 @@ function draw() {
   // legend
   const rc = document.getElementById('ramp').getContext('2d');
   RAMP.forEach((c, i) => { rc.fillStyle = c; rc.fillRect(i * 160 / RAMP.length, 0, 160 / RAMP.length + 1, 10); });
-  document.getElementById('rampMax').textContent = `${Math.round(cellMax * 10) / 10} ${weight} per ${cellIn} in cell`;
+  document.getElementById('rampMax').textContent = `${Math.round(cellMax * 10) / 10} ${weight}${smooth ? ' (smoothed)' : ''} per ${cellIn} in cell`;
   topTable(); hist(vs); allTable(vs);
 }
 
@@ -254,11 +262,13 @@ cv.onmousemove = e => {
   const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
   const y = FIELD - (sx - PAD) / S, x = FIELD_W - (sy - PAD) / S;
   if (x < 0 || x > FIELD_W || y < 0 || y > FIELD) { tip.style.display = 'none'; return; }
-  const c = cells.get(Math.floor(x / cellIn) + ',' + Math.floor(y / cellIn));
+  const k = Math.floor(x / cellIn) + ',' + Math.floor(y / cellIn), c = cells.get(k), sh = shade.get(k) || 0;
+  const smooth = document.getElementById('smooth').value === '1', weight = document.getElementById('weight').value;
   const own = c && (c.balls || c.volleys);
   let t = `x ${x.toFixed(0)}, y ${y.toFixed(0)}` + (own ? `<br>${c.balls} balls, ${c.volleys} volleys in this ${cellIn} in cell` +
     (c.volleys ? `<br>mean dist ${Math.round(c.dist / c.volleys)} in, ${Math.round(100 * c.still / c.volleys)}% standing<br>${c.logs.size} log(s)` : '')
     : `<br>no shots in this ${cellIn} in cell`);
+  if (smooth && sh) t += `<br>shading ${sh.toFixed(1)} ${weight} (smoothed${own ? '' : ': spread from the cells around it'})`;
   tip.innerHTML = t;
   tip.style.display = 'block'; tip.style.left = (sx + 14) + 'px'; tip.style.top = (sy + 10) + 'px';
 };
