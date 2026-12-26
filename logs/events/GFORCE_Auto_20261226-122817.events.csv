@@ -1,0 +1,5 @@
+t_s,event,label,how,ms,x,y,h,tx,ty,th,err_in,note
+0.00,plan,Loading-T2-3-R,start,,58.0,134.1,90,,,,,
+1.33,goto,Top flower Shot,arrived,1231,46.8,121.1,90,48.0,122.0,90,1.5,
+1.95,spinup,flywheel,at speed,1950,,,,,,,,4000 rpm
+8.77,plan,end,,,,,,,,,,

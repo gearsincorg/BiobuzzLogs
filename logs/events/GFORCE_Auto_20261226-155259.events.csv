@@ -1,0 +1,23 @@
+t_s,event,label,how,ms,x,y,h,tx,ty,th,err_in,note
+0.00,plan,Garden-Solo-TX-2-3-L,start,,31.0,10.0,270,,,,,
+2.33,spinup,flywheel,at speed,2334,,,,,,,,4286 rpm
+4.18,waithivedown,wait,down,4056,31.0,10.0,270,,,,,balls 3>3
+4.23,hive,check,tipped,50,31.0,10.0,270,,,,,tilt 11.4 midway AUDIENCE roll 23
+7.57,goto,Top flower Shot,arrived,3346,49.2,124.5,91,48.0,122.0,90,2.8,
+7.61,hiverise,shoot1,up,30,49.2,124.3,91,,,,,balls 3>3
+9.39,shoot,shoot1,empty,1784,48.9,122.3,90,,,,,balls 3>0 feed 70
+10.36,goto,Top flower,stopped,938,48.5,129.4,91,48.0,129.8,90,0.7,
+10.92,collect,collect,full,558,48.5,128.9,92,,,,,balls 1>4
+13.01,shoot,shoot,empty,2060,48.6,128.9,91,,,,,balls 4>0 feed 52
+15.80,goto,Left flower,arrived,2766,15.5,47.6,180,14.7,48.0,180,0.9,
+16.60,collect,collect,full,795,15.4,47.6,181,,,,,balls 0>4
+16.87,prune,prune,done,275,17.9,47.6,180,,,,,balls 4>4
+16.98,hive,check,up,107,19.9,47.6,180,,,,,tilt 5.9 far AUDIENCE roll 52
+18.23,goto,Tilt check,arrived,1254,22.2,21.9,274,24.0,24.0,-90,2.8,
+20.35,shoot,shoot,empty,2078,23.0,23.5,270,,,,,balls 4>0 feed 60
+22.31,goto,Garden corner,stopped,1935,8.5,9.1,271,6.5,6.5,-90,3.3,
+24.34,collect,collect,timed out,2027,8.6,9.2,271,,,,,balls 1>2
+25.56,goto,Tilt check,arrived,1222,25.7,25.2,99,24.0,24.0,100,2.1,
+27.66,shoot,shoot,empty,2071,25.3,24.4,100,,,,,balls 4>0 feed 65
+30.06,goto,Park left,arrived,2381,11.5,122.7,89,11.5,120.0,90,2.7,
+30.10,plan,end,,,,,,,,,,

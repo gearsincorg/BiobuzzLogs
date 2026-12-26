@@ -1,0 +1,4 @@
+t_s,event,label,how,ms,x,y,h,tx,ty,th,err_in,note
+0.00,plan,Garden-All-Preload-T1-2-3-R,start,,31.0,10.0,270,,,,,
+1.33,goto,Garden close,arrived,1227,11.8,13.9,270,12.5,14.0,270,0.7,
+2.00,plan,end,,,,,,,,,,

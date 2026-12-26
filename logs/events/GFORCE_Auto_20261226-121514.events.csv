@@ -1,0 +1,23 @@
+t_s,event,label,how,ms,x,y,h,tx,ty,th,err_in,note
+0.00,plan,Loading-T2-3-R,start,,58.0,134.1,90,,,,,
+1.40,goto,Top flower Shot,arrived,1273,47.4,121.2,90,48.0,122.0,90,1.0,
+1.43,waithive,wait,up,31,47.4,121.3,90,,,,,balls 4>4
+1.49,hive,check,up,60,47.5,121.5,90,,,,,tilt 3.9
+1.86,spinup,flywheel,at speed,1863,,,,,,,,4000 rpm
+3.57,shoot,shoot,empty,2073,47.5,121.5,90,,,,,balls 4>0 feed 368
+4.67,goto,Top flower,stopped,859,47.8,128.6,90,48.0,129.8,90,1.2,
+5.68,collect,collect,timed out,1009,47.8,128.3,89,,,,,balls 1>3
+6.35,goto,Top flower Shot,arrived,671,47.9,120.8,90,48.0,122.0,90,1.2,
+8.41,shoot,shoot,empty,2059,47.9,121.1,90,,,,,balls 3>0 feed 63
+10.89,goto,Left flower,arrived,2473,15.0,47.1,179,14.7,48.0,180,1.0,
+11.90,collect,collect,timed out,1016,14.8,47.2,179,,,,,balls 0>3
+12.36,prune,prune,done,457,20.1,47.2,179,,,,,balls 3>3
+12.90,hive,check,tipped,535,19.0,47.2,179,,,,,tilt 90.0
+15.54,goto,Top flower Shot,arrived,2645,47.7,125.1,90,48.0,122.0,90,3.1,
+17.63,shoot,shoot,empty,2084,47.8,121.9,90,,,,,balls 4>0 feed 58
+21.49,goto,Garden corner,stopped,3859,8.7,8.9,274,6.5,6.5,-90,3.3,
+23.51,collect,collect,timed out,2017,8.7,8.9,270,,,,,balls 1>2
+24.80,goto,Tilt check,arrived,1298,25.0,25.7,97,24.0,24.0,100,2.0,
+26.65,shoot,shoot,empty,1847,24.9,24.5,100,,,,,balls 4>0 feed 68
+28.48,goto,Park right,arrived,1822,11.4,98.3,87,11.5,96.0,90,2.3,
+30.01,plan,end,,,,,,,,,,
