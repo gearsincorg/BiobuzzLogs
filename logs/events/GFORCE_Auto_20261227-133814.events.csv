@@ -1,0 +1,25 @@
+t_s,event,label,how,ms,x,y,h,tx,ty,th,err_in,note
+0.00,plan,Garden-All-Preload-T1-2-3-R,start,,31.0,10.0,270,,,,,
+1.29,goto,Garden close,arrived,1210,12.0,14.1,270,12.5,14.0,270,0.5,
+2.17,spinup,flywheel,at speed,2171,,,,,,,,4400 rpm
+3.86,shoot,shoot,empty,2540,12.0,14.0,270,,,,,balls 3>0 feed 847
+4.90,goto,Garden corner,stopped,1010,7.8,9.9,270,6.5,6.5,-90,3.6,
+6.40,collect,collect,timed out,1503,7.9,10.0,271,,,,,balls 2>2
+7.63,goto,Tilt check,arrived,1226,25.2,25.5,98,24.0,24.0,100,1.9,
+7.74,hive,check,up,112,25.0,25.6,100,,,,,tilt 6.2 AUDIENCE roll 43
+9.84,shoot,shoot,empty,2072,24.9,24.5,100,,,,,balls 4>0 feed 54
+11.06,goto,Left flower,arrived,1193,15.6,49.9,182,14.7,48.0,180,2.1,
+12.06,collect,collect,timed out,1005,15.0,49.8,182,,,,,balls 0>3
+12.34,prune,prune,done,280,18.4,49.9,183,,,,,balls 3>4
+14.69,goto,Top flower Shot,arrived,2351,48.2,125.3,90,48.0,122.0,90,3.3,
+16.60,shoot,shoot1,empty,1869,48.0,121.8,90,,,,,balls 4>0 feed 67
+17.59,goto,Top flower,stopped,968,48.2,129.5,90,48.0,129.8,90,0.4,
+18.60,collect,collect,timed out,1008,48.2,129.1,91,,,,,balls 1>3
+20.45,shoot,shoot,empty,1816,48.2,128.5,91,,,,,balls 3>0 feed 55
+22.68,goto,Preload harvest,arrived,2214,9.8,68.8,180,9.5,70.5,180,1.7,
+23.71,collect,collect,timed out,1030,9.9,69.1,179,,,,,balls 2>2
+25.37,goto,Tilt check,arrived,1654,25.1,21.7,88,24.0,24.0,90,2.6,
+25.45,hive,check,up,84,24.8,21.1,89,,,,,tilt 3.2 far AUDIENCE roll 24
+27.55,shoot,shoot,empty,2060,24.3,23.7,90,,,,,balls 4>0 feed 57
+29.39,goto,Park right,arrived,1812,11.3,98.2,88,11.5,96.0,90,2.2,
+30.09,plan,end,,,,,,,,,,
