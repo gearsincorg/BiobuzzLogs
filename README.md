@@ -16,5 +16,6 @@ Raw data and generated pages are kept apart: data in `logs/` (and the other data
 | `turret_runs/` | `turretlink.py` | `journal.md` only |
 | `brake_runs/` | `brakepower.py` | no (local) |
 | `shotcal_archive/` | by hand: shot table records | yes |
+| `shot_video/` | by hand: slow-motion video analyses (charts, data, notes; not the videos) | yes |
 
 Online: https://gearsincorg.github.io/BiobuzzLogs/ (GitHub Pages, branch `main`, root).
