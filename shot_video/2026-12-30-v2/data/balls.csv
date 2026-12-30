@@ -1,0 +1,5 @@
+ball,first_seen_frame,log_t_s,wheel_mps,ball_mps_at_20in,ratio,angle_from_horizontal_deg_at_20in,result
+1,67,29.86,16.0,5.15,0.32,58.5,in then bounced out
+2,228,30.53,16.2,5.20,0.32,61.2,in
+3,254,30.64,15.3,5.23,0.34,58.1,in
+4,292,30.79,14.9,5.27,0.35,54.4,at the lip when the clip ends

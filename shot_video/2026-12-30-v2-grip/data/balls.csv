@@ -1,0 +1,5 @@
+ball,first_seen_frame,log_t_s,wheel_mps,ball_mps_at_20in,ratio,angle_from_horizontal_deg_at_20in,result
+1,13,83.79,16.0,6.15,0.38,54.7,over the red hive
+2,28,83.86,15.3,5.75,0.38,50.3,in the red hive (stayed)
+3,148,84.36,15.8,6.19,0.39,61.2,over the red hive
+4,240,84.74,15.8,5.97,0.38,56.6,over the red hive

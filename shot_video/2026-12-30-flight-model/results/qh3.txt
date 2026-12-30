@@ -1,0 +1,6 @@
+holdout clip 3 none kd 0.00 kl -0.00 end error in (total, down+, flight s): [(np.float64(14.71), np.float64(-14.67), np.float64(0.98)), (np.float64(0.99), np.float64(-0.97), np.float64(0.38)), (np.float64(16.59), np.float64(-16.57), np.float64(1.14)), (np.float64(15.36), np.float64(-15.31), np.float64(1.04))]
+    predicted landing [ -2.8 102.1   1.4] t 1.208 seen (9,82), t 1.150
+holdout clip 3 drag kd 1.84 kl -0.00 end error in (total, down+, flight s): [(np.float64(6.2), np.float64(-5.72), np.float64(0.98)), (np.float64(0.73), np.float64(-0.71), np.float64(0.38)), (np.float64(4.79), np.float64(-4.59), np.float64(1.14)), (np.float64(6.05), np.float64(-5.5), np.float64(1.04))]
+    predicted landing [ 7.4 79.4  1.1] t 1.175 seen (9,82), t 1.150
+holdout clip 3 lift kd 1.70 kl -0.56 end error in (total, down+, flight s): [(np.float64(5.4), np.float64(-4.98), np.float64(0.98)), (np.float64(0.46), np.float64(-0.46), np.float64(0.38)), (np.float64(4.34), np.float64(-4.13), np.float64(1.14)), (np.float64(5.57), np.float64(-5.27), np.float64(1.04))]
+    predicted landing [ 6.2 83.8  0.6] t 1.171 seen (9,82), t 1.150

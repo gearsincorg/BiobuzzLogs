@@ -1,0 +1,5 @@
+ball,first_seen_frame,log_t_s,wheel_mps,ball_mps_at_20in,ratio,angle_from_horizontal_deg_at_20in,height_at_66in_est,result
+1,20,35.21,15.0,5.57,0.37,54.9,57,in
+2,158,35.78,15.2,5.43,0.36,58.3,56,in
+3,189,35.91,14.4,5.67,0.39,54.4,59,in
+4,228,36.08,14.2,5.41,0.38,56.0,55,in
