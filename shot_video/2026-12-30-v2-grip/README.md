@@ -12,3 +12,7 @@ Launch angle 50-61 deg (54-61 before).
 - Ball 2 left 0.06 s after ball 1, so its wheel speed is uncertain (about 0.5 m/s).
 - LED changes in the video and the log agree (about 211 frames against 0.88 s).
 - Estimates from this: 14.5-15 m/s for 70 in, 16.5-17.5 m/s for 96 in.
+
+![Tracked balls](ball_tracks.png)
+
+Dotted lines: the ball positions found in the video, one color per tracked piece (a ball can have more than one).

@@ -18,3 +18,7 @@ How far to trust it
 - One volley, one speed, one hood setting.
 
 `scripts/` is a record of the one-off steps (paths typed in); the maths is tools/shotvideo.py's.
+
+![Tracked balls](ball_tracks.png)
+
+Dotted lines: the ball positions found in the video, one color per tracked piece (a ball can have more than one).

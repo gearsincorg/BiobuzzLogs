@@ -10,3 +10,7 @@ Launch angle 54-58 deg (50-61 at 16 m/s); height at the hive 55-59 in, low in th
 - Same method and robot position as the 16 m/s clip. Speeds could be about 7% higher (scale), the same way in every clip.
 - LED changes: 222 frames (0.925 s) against 0.89 s in the log.
 - Wheel speeds at balls 3 and 4 were read while the wheel was slowing: about 0.4 m/s uncertain.
+
+![Tracked balls](ball_tracks.png)
+
+Dotted lines: the ball positions found in the video, one color per tracked piece (a ball can have more than one).
