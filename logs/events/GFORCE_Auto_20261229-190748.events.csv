@@ -1,0 +1,25 @@
+t_s,event,label,how,ms,x,y,h,tx,ty,th,err_in,note
+0.00,plan,Garden-Cor-Preload-T1-2-3-R,start,,31.0,10.0,270,,,,,
+1.27,goto,Garden close,arrived,1161,11.5,14.3,271,12.5,14.0,270,1.1,
+1.77,spinup,flywheel,at speed,1768,,,,,,,,4457 rpm
+3.06,shoot,shoot,empty,1757,11.7,14.2,270,,,,,balls 3>0 feed 468
+3.95,goto,Garden corner,stopped,850,8.0,10.5,269,6.5,7.5,-90,3.3,
+4.29,collect,collect,full,339,8.0,11.0,269,,,,,balls 1>4
+5.54,goto,Tilt check,arrived,1253,24.6,26.3,97,24.0,24.0,100,2.4,
+5.91,hive,check,tipped,365,24.3,25.0,100,,,,,tilt 90.0
+8.27,goto,Top flower Shot,arrived,2364,48.3,125.0,91,48.0,122.0,90,3.0,
+9.52,shoot,shoot1,empty,1204,48.1,122.4,90,,,,,balls 4>0 feed 75
+10.34,goto,Top flower,stopped,793,47.8,128.5,87,48.0,129.8,90,1.4,
+11.34,collect,collect,timed out,1001,47.8,128.3,85,,,,,balls 0>3
+12.70,shoot,shoot,empty,1327,47.7,128.0,84,,,,,balls 3>0 feed 64
+14.68,goto,Corner harvest,arrived,1962,26.1,133.7,89,25.5,134.5,90,1.0,
+14.71,collect,collect,full,30,26.1,133.6,90,,,,,balls 4>4
+15.11,hive,check,up,146,26.1,134.0,90,,,,,tilt 9.9 SCORING roll -26
+16.61,shoot,shoot,empty,1453,26.1,134.0,90,,,,,balls 4>0 feed 47
+19.28,goto,Left flower,stopped,2655,16.7,46.9,177,14.7,48.0,180,2.3,
+19.75,collect,collect,full,468,17.0,46.8,177,,,,,balls 1>4
+20.03,prune,prune,done,280,19.9,46.5,176,,,,,balls 4>3
+21.15,goto,Tilt check,arrived,1111,22.4,22.2,274,24.0,24.0,-90,2.4,
+22.55,shoot,shoot,empty,1367,23.0,23.5,270,,,,,balls 3>0 feed 72
+24.30,goto,Park right,arrived,1736,10.6,97.8,269,11.5,96.0,-90,2.0,
+30.06,plan,end,,,,,,,,,,
